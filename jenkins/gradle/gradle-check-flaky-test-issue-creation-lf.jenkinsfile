@@ -32,9 +32,7 @@ pipeline {
         buildDiscarder(logRotator(daysToKeepStr: '180'))
     }
     triggers {
-        parameterizedCron('''
-            H */6 * * *
-        ''')
+        cron('H */6 * * *')
     }
     stages {
         stage('Detect Gradle Check Flaky Tests') {
