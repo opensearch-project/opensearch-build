@@ -24,7 +24,7 @@ class TestReleaseState extends BuildPipelineTest {
     void setUp() {
         helper.registerSharedLibrary(
             library().name('jenkins')
-                .defaultVersion('13.9.0')
+                .defaultVersion('13.11.2')
                 .allowOverride(true)
                 .implicit(true)
                 .targetPath('vars')
