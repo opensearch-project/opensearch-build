@@ -267,7 +267,7 @@ class BenchmarkCreateCluster(BenchmarkTestCluster):
             "suffix": suffix,
             "securityDisabled": str(self.args.insecure).lower(),
             "adminPassword": None if self.args.insecure else get_password(self.args.distribution_version),
-            "cpuArch": self.manifest.build.architecture if self.manifest else 'x64',
+            "cpuArch": self.manifest.build.architecture if self.manifest else self.args.architecture,
             "singleNodeCluster": str(self.args.single_node).lower(),
             "distVersion": self.args.distribution_version,
             "minDistribution": str(self.args.min_distribution).lower(),

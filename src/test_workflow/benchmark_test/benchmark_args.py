@@ -39,6 +39,7 @@ class BenchmarkArgs:
     jvm_sys_props: str
     additional_config: str
     data_instance_type: str
+    architecture: str
     enable_remote_store: bool
     workload: str
     workload_params: str
@@ -132,6 +133,8 @@ class BenchmarkArgs:
                                          help="Enable Remote Store feature in OpenSearch")
         execute_test_parser.add_argument("--data-instance-type", dest="data_instance_type",
                                          help="EC2 instance type for data node, defaults to r5.xlarge.")
+        execute_test_parser.add_argument("--architecture", dest="architecture", default="x64", choices=["x64", "arm64"],
+                                         help="CPU architecture of the distribution, only used with --distribution-url. Defaults to x64.")
         execute_test_parser.add_argument("--workload", dest="workload", required=True,
                                          help="Name of the workload that OpenSearch Benchmark should run")
         execute_test_parser.add_argument("--user-tag", dest="user_tag",
@@ -217,6 +220,7 @@ class BenchmarkArgs:
             self.ccr_enabled = args.ccr_enabled
             self.enable_remote_store = args.enable_remote_store
             self.data_instance_type = args.data_instance_type if args.data_instance_type else None
+            self.architecture = args.architecture
             self.workload = args.workload
             self.workload_params = args.workload_params if args.workload_params else None
             self.test_procedure = args.test_procedure if args.test_procedure else None
