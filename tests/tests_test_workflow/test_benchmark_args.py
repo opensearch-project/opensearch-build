@@ -76,6 +76,19 @@ class TestBenchmarkArgs(unittest.TestCase):
         test_args = BenchmarkArgs()
         self.assertEqual(test_args.distribution_url, "https://artifacts.opensearch.org/2.10.0/opensearch-2.10.0-linux-x64.tar.gz")
         self.assertEqual(test_args.distribution_version, "2.10.0")
+        self.assertEqual(test_args.architecture, "x64")
+
+    @patch("argparse._sys.argv", [ARGS_PY, "execute-test", "--distribution-url", "https://artifacts.opensearch.org/2.10.0/opensearch-2.10.0-linux-arm64.tar.gz",
+                                  "--distribution-version", "2.10.0", "--architecture", "arm64", "--config", TEST_CONFIG_PATH, "--workload", "test"])
+    def test_benchmark_with_distribution_url_and_architecture(self) -> None:
+        test_args = BenchmarkArgs()
+        self.assertEqual(test_args.architecture, "arm64")
+
+    @patch("argparse._sys.argv", [ARGS_PY, "execute-test", "--distribution-url", "https://artifacts.opensearch.org/2.10.0/opensearch-2.10.0-linux-x64.tar.gz",
+                                  "--distribution-version", "2.10.0", "--architecture", "ppc64", "--config", TEST_CONFIG_PATH, "--workload", "test"])
+    def test_benchmark_with_invalid_architecture(self) -> None:
+        with self.assertRaises(SystemExit):
+            BenchmarkArgs()
 
     @patch("argparse._sys.argv", [ARGS_PY, "execute-test", "--distribution-url", "https://artifacts.opensearch.org/2.10.0/opensearch-2.10.0-linux-x64.tar.gz",
                                   "--distribution-version", None, "--config", TEST_CONFIG_PATH, "--workload", "test"])

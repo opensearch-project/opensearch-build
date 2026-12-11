@@ -30,6 +30,7 @@ class TestBenchmarkCreateCluster(unittest.TestCase):
             self.args.min_distribution = False
             self.args.enable_instance_storage = False
             self.args.ccr_enabled = False
+            self.args.architecture = "x64"
         self.manifest = BundleManifest.from_path(self.BUNDLE_MANIFEST) if use_manifest else None
         self.stack_name = "stack"
         self.security = True
@@ -259,3 +260,16 @@ class TestBenchmarkCreateCluster(unittest.TestCase):
         self.assertTrue("securityDisabled=false" in self.benchmark_create_cluster.params)
         self.assertTrue("adminPassword=myStrongPassword123!" in self.benchmark_create_cluster.params)
         self.assertTrue("distributionUrl=https://artifacts.opensearch.org/2.10.0/opensearch.tar.gz" in self.benchmark_create_cluster.params)
+
+    @patch("test_workflow.benchmark_test.benchmark_create_cluster.BenchmarkCreateCluster.wait_for_processing")
+    def test_create_without_manifest_arm64(self, mock_wait_for_processing: Optional[Mock]) -> None:
+        self.args.distribution_url = "https://artifacts.opensearch.org/2.10.0/opensearch-arm64.tar.gz"
+        self.args.distribution_version = '2.12.0'
+        self.args.architecture = "arm64"
+        TestBenchmarkCreateCluster.setUp(self, self.args, False)
+        mock_file = MagicMock(side_effect=[{"opensearch-infra-stack-test-suffix": {"loadbalancerurl": "www.example.com"}}])
+        with patch("subprocess.check_call"):
+            with patch("builtins.open", MagicMock()):
+                with patch("json.load", mock_file):
+                    self.benchmark_create_cluster.start()
+        self.assertTrue("cpuArch=arm64" in self.benchmark_create_cluster.params)
