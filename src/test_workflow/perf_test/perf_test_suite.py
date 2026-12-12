@@ -52,7 +52,7 @@ class PerfTestSuite:
             endpoint_arg = "-e {}".format(self.endpoint)
         self.command = (
             f"pipenv run python test_config.py {endpoint_arg} -b {self.manifest.build.id}"
-            f" -a {self.manifest.build.architecture} -p {os.getcwd() if test_results_path is None else test_results_path}"
+            f" -a {self.manifest.build.architecture} -p {test_results_path}"
             f" --workload {self.args.workload} --workload-options '{self.args.workload_options}'"
             f" --warmup-iters {self.args.warmup_iters} --test-iters {self.args.test_iters}"
             f" --scenario-type {scenario} --owner {owner}"
