@@ -22,7 +22,7 @@ ci:
 components:
   - name: OpenSearch
     repository: https://github.com/opensearch-project/OpenSearch.git
-    ref: 6cc7c553c904fdd3ca4916403958598b53e3cc1d
+    ref: 9a5fbcd2e9bfce2635630274d560ed49eb369e8e
   - name: common-utils
     repository: https://github.com/opensearch-project/common-utils.git
     ref: 3a52d2c2c78114b600035ff2f0009176649385c3
@@ -31,7 +31,7 @@ components:
       - windows
   - name: opensearch-learning-to-rank-base
     repository: https://github.com/opensearch-project/opensearch-learning-to-rank-base.git
-    ref: bd6aea042f5eb1fbe55f08cb167927247f98f6fe
+    ref: bc88edb4be59bd827cd5b614b0dc66d177403f9f
     platforms:
       - linux
       - windows
@@ -39,19 +39,19 @@ components:
       - common-utils
   - name: opensearch-remote-metadata-sdk
     repository: https://github.com/opensearch-project/opensearch-remote-metadata-sdk.git
-    ref: 47c1b73dfa83b8826a15fdf6aa4d171cef9cfeaa
+    ref: 8db38303fac0b216a8e1dc18067d479682d3bcc2
     platforms:
       - linux
       - windows
   - name: job-scheduler
     repository: https://github.com/opensearch-project/job-scheduler.git
-    ref: 2d66ba8decfe5dd7ae39efa6979d9fe3de013aa0
+    ref: 66f3b73fa377a89952ac843efa79b06eb20fa123
     platforms:
       - linux
       - windows
   - name: security
     repository: https://github.com/opensearch-project/security.git
-    ref: 3c0bf61cf400a4c36485dfffa6ff3be9d3c84a7a
+    ref: 6ebbb25a322c35aa4cba6007d74ef2c6df8def70
     platforms:
       - linux
       - windows
@@ -81,7 +81,7 @@ components:
       - common-utils
   - name: ml-commons
     repository: https://github.com/opensearch-project/ml-commons.git
-    ref: 7909a89d9e2bcb94356ab6819e963046c3190825
+    ref: 9275a6f1769f9497b79dacdf7a398ee9dfa61131
     platforms:
       - linux
       - windows
@@ -153,7 +153,7 @@ components:
       - common-utils
   - name: anomaly-detection
     repository: https://github.com/opensearch-project/anomaly-detection.git
-    ref: 453dc11d09634d24f7f0e60b475b298484d4fbb4
+    ref: 98ba5573b1d0829f0199c04fb240275442fd64c7
     platforms:
       - linux
       - windows
@@ -162,7 +162,7 @@ components:
       - job-scheduler
   - name: alerting
     repository: https://github.com/opensearch-project/alerting.git
-    ref: a2c6d856eb4b9909af4113c13647983422af22c4
+    ref: 6e5df6a03f5ff218ab1d8a613ddacdfb2527c1e3
     platforms:
       - linux
       - windows
@@ -191,7 +191,7 @@ components:
       - job-scheduler
   - name: performance-analyzer
     repository: https://github.com/opensearch-project/performance-analyzer.git
-    ref: 3acb25e28d9bc04d400d4a62f38ace668e380ddc
+    ref: c0aacfccb8455d5d5efbbb5fe7f324e95e694f63
     platforms:
       - linux
   - name: custom-codecs
@@ -202,7 +202,7 @@ components:
       - windows
   - name: flow-framework
     repository: https://github.com/opensearch-project/flow-framework.git
-    ref: bba96d06706a4fb4449aa0859bfb0c875512afc9
+    ref: 2da6302a1b8168d7c813d6b15b3275b477332d5e
     platforms:
       - linux
       - windows
@@ -215,7 +215,7 @@ components:
       - job-scheduler
   - name: skills
     repository: https://github.com/opensearch-project/skills.git
-    ref: 324dca3dd03d9c35929fa9657857e96178c45054
+    ref: e7294eab0562efd36e58f2dc45ee8889516b32d8
     platforms:
       - linux
       - windows
@@ -229,7 +229,7 @@ components:
       - k-NN
   - name: query-insights
     repository: https://github.com/opensearch-project/query-insights.git
-    ref: 04840e2ad1ce144f96cb562608fde3afe097d60c
+    ref: 5ee077f3b0e4f07c4b2cf11d222c354c94c2da77
     platforms:
       - linux
       - windows
