@@ -18,7 +18,7 @@ ci:
 components:
   - name: OpenSearch-Dashboards
     repository: https://github.com/opensearch-project/OpenSearch-Dashboards.git
-    ref: 4ef3c6f9927bd5bd30fa8e3c899d77fa98d40e0e
+    ref: af0d8330fe5b2d2daa860ebb6f12624a1bb87a0c
   - name: functionalTestDashboards
     repository: https://github.com/opensearch-project/opensearch-dashboards-functional-test.git
     ref: '2.19'
