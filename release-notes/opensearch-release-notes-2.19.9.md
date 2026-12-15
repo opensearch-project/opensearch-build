@@ -1,5 +1,12 @@
 # OpenSearch and OpenSearch Dashboards 2.19.9 Release Notes
 
+## Release Details
+[OpenSearch 2.19.9](https://opensearch.org/artifacts/by-version/#release-2-19-9) includes the following bug fix and maintenance updates.
+
+OpenSearch [Release Notes](https://github.com/opensearch-project/OpenSearch/blob/2.19/release-notes/opensearch.release-notes-2.19.9.md).
+
+OpenSearch Dashboards [Release Notes](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/2.19/release-notes/opensearch-dashboards.release-notes-2.19.9.md).
+
 ## BUG FIXES
 
 ### OpenSearch Alerting
@@ -15,11 +22,11 @@
 * Restore caller context after model group name lookup in Register Model, fixing access control bypass when no model\_group\_id is provided ([#5366](https://github.com/opensearch-project/ml-commons/pull/5366))
 * Validate access control fields on Update Connector to prevent unauthorized access mode and backend role changes ([#5367](https://github.com/opensearch-project/ml-commons/pull/5367))
 
-### OpenSearch OpenSearch Learning To Rank Base
+### OpenSearch Learning To Rank Base
 
 * Disable Mustache partial template resolution in CustomMustacheFactory ([#387](https://github.com/opensearch-project/opensearch-learning-to-rank-base/pull/387))
 
-### OpenSearch OpenSearch Remote Metadata Sdk
+### OpenSearch Remote Metadata Sdk
 
 * Preserve explicit null values in remote cluster update and bulk update documents by serializing with XContent instead of the Jackson mapper ([#504](https://github.com/opensearch-project/opensearch-remote-metadata-sdk/pull/504))
 * Use a consistent read for the DynamoDB update pre-read to prevent stale reads and NullPointerExceptions after recent puts ([#509](https://github.com/opensearch-project/opensearch-remote-metadata-sdk/pull/509))
@@ -42,7 +49,7 @@
 
 * Run PR CI without secrets and gate model integration tests on the merge queue ([#5374](https://github.com/opensearch-project/ml-commons/pull/5374))
 
-### OpenSearch OpenSearch Learning To Rank Base
+### OpenSearch Learning To Rank Base
 
 * Add integration test that restores feature stores onto a new cluster ([#455](https://github.com/opensearch-project/opensearch-learning-to-rank-base/pull/455))
 
