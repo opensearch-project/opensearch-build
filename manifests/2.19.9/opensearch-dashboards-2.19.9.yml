@@ -39,7 +39,7 @@ components:
     ref: 9c838b02b43d83beb7d078a5d178ade411edb042
   - name: anomalyDetectionDashboards
     repository: https://github.com/opensearch-project/anomaly-detection-dashboards-plugin.git
-    ref: 9521922b0681f8f37d85c36f0b478db816b83527
+    ref: c625b109268a601538b1bc04df747cbaa46ab1e8
   - name: mlCommonsDashboards
     repository: https://github.com/opensearch-project/ml-commons-dashboards.git
     ref: 03e3e89e5848603bcb23c9ab1120d2153386878c
@@ -51,7 +51,7 @@ components:
     ref: 509d09163c8fde1db216b457f0a689022f162231
   - name: alertingDashboards
     repository: https://github.com/opensearch-project/alerting-dashboards-plugin.git
-    ref: 28e0466343e02c24d3cec9db32a93aea2040f291
+    ref: d4827ea94ccc95d61c30def09c9ea2838f567648
   - name: securityAnalyticsDashboards
     repository: https://github.com/opensearch-project/security-analytics-dashboards-plugin.git
     ref: d2063f5f79069f04cfa1f17c221bfcd8b7ec2292
