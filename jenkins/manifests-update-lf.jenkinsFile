@@ -64,7 +64,7 @@ pipeline {
                                 println 'Nothing to commit!'
                             }
                         } catch (e) {
-                            error 'An error occured while adding a new manifest!' + e.toString()
+                            error 'An error occurred while adding a new manifest!' + e.toString()
                         }
                     }
                 }
