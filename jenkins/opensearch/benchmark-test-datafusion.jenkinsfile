@@ -7,8 +7,8 @@
  * compatible open source license.
  */
 
-// @job-name: benchmark-test
-// @description: Runs benchmark tests for OpenSearch distribution using OpenSearch Benchmark.
+// @job-name: benchmark-test-datafusion
+// @description: Runs benchmark tests for OpenSearch feature specific distribution using OpenSearch Benchmark.
 
 lib = library(identifier: 'jenkins@13.12.0', retriever: modernSCM([
 

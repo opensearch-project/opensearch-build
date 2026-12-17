@@ -12,27 +12,32 @@ Manifests are the single source of truth for building and testing the distributi
   
 ### Building from Source
   
-Input manifests are the source of building the distributions. Each input manifest also contains the docker image that can be used to build these distributions and avoid installing bunch of packages. See [CI image details](https://github.com/opensearch-project/opensearch-build/blob/main/legacy-manifests/3.0.0/opensearch-3.0.0.yml#L8-L9) in the manifest along with java version used to build the distribution.
+Input manifests are the source of building the distributions. Each input manifest also contains the docker image that can be used to build these distributions and avoid installing bunch of packages. See the `ci` section of an input manifest, e.g. [opensearch-3.11.0.yml](https://github.com/opensearch-project/opensearch-build/blob/main/manifests/3.11.0/opensearch-3.11.0.yml), for the CI image of each platform along with the java version used to build the distribution.
   
 To run locally:
 ```bash
-  docker run -it --entrypoint bash opensearchstaging/ci-runner:ci-runner-al2-opensearch-build-v1
+  docker run -it --entrypoint bash opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1
 ```
-Once you are inside the container set JAVA_HOME as stated in the [manifest](https://github.com/opensearch-project/opensearch-build/blob/main/legacy-manifests/3.0.0-alpha1/opensearch-3.0.0-alpha1.yml#L10):
+The same CI images are also available on [Amazon ECR Public](https://gallery.ecr.aws/opensearchstaging/ci-runner), which avoids Docker Hub rate limits:
+
+```bash
+  docker run -it --entrypoint bash public.ecr.aws/opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1
 ```
-export JAVA_HOME=/opt/java/openjdk-21
+Once you are inside the container set JAVA_HOME as stated in the `args` of the CI image in the [manifest](https://github.com/opensearch-project/opensearch-build/blob/main/manifests/3.11.0/opensearch-3.11.0.yml):
+```
+export JAVA_HOME=/opt/java/openjdk-25
 git clone https://github.com/opensearch-project/opensearch-build.git
 ```
 
 Then build from source:
   
 ```bash
-./build.sh manifests/3.0.0/opensearch-3.0.0.yml 
+./build.sh manifests/3.11.0/opensearch-3.11.0.yml 
 ```
 _Please note that in order to build any plugin, core needs to be build as a dependency for non-snapshot version. Hence, it is recommended to build core along with plugin. Example:_
 ```
-./build.sh manifests/3.0.0/opensearch-3.0.0.yml --component OpenSearch common-utils
-./build.sh manifests/3.0.0/opensearch-dashboards-3.0.0.yml --component OpenSearch-Dashboards observabilityDashboards
+./build.sh manifests/3.11.0/opensearch-3.11.0.yml --component OpenSearch common-utils
+./build.sh manifests/3.11.0/opensearch-dashboards-3.11.0.yml --component OpenSearch-Dashboards observabilityDashboards
 ```
 
 Additional arguments:
@@ -52,38 +57,72 @@ optional arguments:
   -v, --verbose         Show more verbose output.
   -d {tar,zip,rpm,deb}, --distribution {tar,zip,rpm,deb}
                         Distribution to build.
+  --skip-artifact-check
+                        Skip artifact checks when building components and
+                        plugins.
+  --continue-on-error   Do not fail the distribution build on any plugin
+                        component failure.
+  --parallel [PARALLEL]
+                        Build components in parallel using a dependency graph.
+                        Optionally specify max workers (default: 4).
+  -i, --incremental     Given previous build artifacts are present, build
+                        incrementally.
 ```
+
+Note: macOS (`-p darwin`) builds are only supported on `arm64`; macOS x64 is no longer built.
   
-This builds OpenSearch 3.0.0 from source, placing the output into `./builds/opensearch`. 
+This builds OpenSearch 3.11.0 from source, placing the output into `./<distribution>/builds/opensearch` (`./tar/builds/opensearch` by default), including the build manifest `manifest.yml`. 
   
 See [build workflow](https://github.com/opensearch-project/opensearch-build/tree/main/src/build_workflow) for more information.
   
 ### Assembling a Distribution 
   
-Assembling a distribution needs build manifest as an input.
-  
-```bash
-./assemble.sh builds/opensearch/manifest.yml
+The assembling step takes output from the build step, installs the plugins on top of the min artifact, and assembles a full distribution. The platform, architecture and distribution type come from the build manifest, so they are not passed again. The build manifest must sit inside the `builds/<product>` directory produced by the build step, next to its `dist`, `plugins`, `core-plugins` and `maven` subdirectories, because artifact paths are resolved relative to it.
+
+The output is written to `<distribution>/dist/<product>`, for example `./tar/dist/opensearch`:
+
 ```
-  
-The assembling step takes output from the build step, installs plugins, and assembles a full distribition into the `dist` folder. 
+tar/dist/opensearch/
+  opensearch-<version>-<platform>-<architecture>.tar.gz   <- assembled distribution (.tar.gz, .zip, .rpm or .deb, depending on the build manifest)
+  manifest.yml                                            <- bundle manifest describing the min bundle and all installed plugins and their locations
+```
+
+Arguments:
+
+```
+positional arguments:
+  manifest              Manifest file.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -b BASE_URL, --base-url BASE_URL
+                        The base url to download the artifacts.
+  --keep                Do not delete the working temporary directory.
+  -v, --verbose         Show more verbose output.
+```
+
+* `manifest`: path to the build manifest (not the input manifest).
+* `-b, --base-url`: when set, the artifact locations recorded in the bundle manifest are URLs under this base instead of local file paths. The CI sets it to the artifact root of the build, e.g. `https://ci.opensearch.org/ci/dbc/distribution-build-opensearch/<version>/<build_number>/<platform>/<architecture>`, so the published bundle manifest points to downloadable artifacts. Leave it unset for local builds.
+* `--keep`: keep the temporary working directory, which is useful to inspect the extracted distribution when assembling fails.
+* `-v, --verbose`: show debug logging.
+
+To build and assemble another distribution type, pass the same `-d` to the build step and use that directory for assembling, for example:
+
+```bash
+./build.sh manifests/3.11.0/opensearch-3.11.0.yml -d rpm
+./assemble.sh rpm/builds/opensearch/manifest.yml
+```
+
+Components can perform additional install steps during assembling through an `install.sh` script in [scripts/components/<component-name>](https://github.com/opensearch-project/opensearch-build/tree/main/scripts/components); components without one use the no-op [scripts/default/install.sh](https://github.com/opensearch-project/opensearch-build/blob/main/scripts/default/install.sh).
   
 See [assemble workflow](https://github.com/opensearch-project/opensearch-build/tree/main/src/assemble_workflow) for more information.
   
-### Building Patches
-  
-A patch release contains output from previous versions mixed with new source code. Manifests can mix such references. See [opensearch-1.3.1.yml](/manifests/1.3.1/opensearch-1.3.1.yml) for an example.
-  
-OpenSearch is often released with changes in `opensearch-min`, and no changes to plugins other than a version bump. This can be performed by a solo Engineer following [a cookbook](https://github.com/opensearch-project/opensearch-plugins/blob/main/META.md#increment-a-version-in-every-plugin). See also [opensearch-build#1375](https://github.com/opensearch-project/opensearch-build/issues/1375) which aims to automate incrementing versions for the next development iteration.
-  
 #### CI/CD Environment
   
-We use Jenkins as our CI/CD infrastructure to build, test and release OpenSearch and OpenSearch Dashboards.
-[OpenSearch CI/CD system](https://build.ci.opensearch.org/) now requires authentication for readOnly access as well. Please proceed to login using your GitHub.
+We use Jenkins as our CI/CD infrastructure to build, test and release OpenSearch and OpenSearch Dashboards. The build, test and release workflows run on [build.ci.opensearch.org](https://build.ci.opensearch.org/); `gradle-check`, `gradle-check-flaky-test-detector` and `manifest-update` run on [jenkins.opensearch.org](https://jenkins.opensearch.org/). Both require authentication for read-only access as well. Please log in using your GitHub account. See the [Jenkins Job Catalog](Jenkins-Job-Catalog) for every job and its associated Jenkinsfile.
   
-We build, assemble, and test our artifacts on docker containers. We provide docker files in [docker/ci](https://github.com/opensearch-project/opensearch-build/tree/main/docker/ci) folder, and images on [staging docker hub repositories](https://hub.docker.com/r/opensearchstaging/ci-runner/). All Jenkins pipelines can be found in [jenkins](https://github.com/opensearch-project/opensearch-build/tree/main/jenkins). The Jenkins is deployed using infrastructure as a Code and can be found in [opensearch-ci](https://github.com/opensearch-project/opensearch-ci) repository.
-  
-See [jenkins](https://github.com/opensearch-project/opensearch-build/tree/main/jenkins) and [docker](https://github.com/opensearch-project/opensearch-build/tree/main/docker) for more information.
+We build, assemble, and test our artifacts on docker containers. We provide docker files in [docker/ci](https://github.com/opensearch-project/opensearch-build/tree/main/docker/ci) folder, and images on the [staging Docker Hub repository](https://hub.docker.com/r/opensearchstaging/ci-runner/) and the [staging Amazon ECR Public repository](https://gallery.ecr.aws/opensearchstaging/ci-runner) (`public.ecr.aws/opensearchstaging/ci-runner`). All Jenkins pipelines can be found in [jenkins](https://github.com/opensearch-project/opensearch-build/tree/main/jenkins). The Jenkins is deployed using infrastructure as a Code and can be found in [opensearch-ci](https://github.com/opensearch-project/opensearch-ci) repository.
+
   
 #### Build Numbers
   
@@ -106,11 +145,12 @@ Please note that since these nightly artifacts, they are not recommended for pro
 
 #### OpenSearch-Min Snapshots
   
-Snapshots for OpenSearch core/min can be downloaded and used in CI's, local development, etc using below links:
+Snapshots for OpenSearch core/min are published by the [publish-opensearch-min-snapshots](https://build.ci.opensearch.org/job/publish-opensearch-min-snapshots/) workflow (every 4 hours for the version in development, and after each OpenSearch distribution build). They can be downloaded and used in CI's, local development, etc using below links:
   
 Linux:
 ```
 https://artifacts.opensearch.org/snapshots/core/opensearch/<version>-SNAPSHOT/opensearch-min-<version>-SNAPSHOT-linux-x64-latest.tar.gz
+https://artifacts.opensearch.org/snapshots/core/opensearch/<version>-SNAPSHOT/opensearch-min-<version>-SNAPSHOT-linux-arm64-latest.tar.gz
 ```
 Macos:
 ```
@@ -159,6 +199,13 @@ For plugin artifacts, you can also use the `latest` keyword to get the latest pl
 
 #### Docker images
 
-The nightly build docker images are published to [opensearchstaging](https://hub.docker.com/u/opensearchstaging) account with version tag.
+Docker images built by the OpenSearch Project are published to two kinds of repositories, each available on both Docker Hub and Amazon ECR Public:
 
-See [OpenSearch](https://hub.docker.com/r/opensearchstaging/opensearch/tags) and [OpenSearch-Dashboards](https://hub.docker.com/r/opensearchstaging/opensearch-dashboards/tags) images. 
+| Type | Docker Hub | Amazon ECR Public |
+|---|---|---|
+| Staging (nightly builds, release candidates, CI images) | [opensearchstaging](https://hub.docker.com/u/opensearchstaging) | [public.ecr.aws/opensearchstaging](https://gallery.ecr.aws/opensearchstaging/) |
+| Production (released images) | [opensearchproject](https://hub.docker.com/u/opensearchproject) | [public.ecr.aws/opensearchproject](https://gallery.ecr.aws/opensearchproject) |
+
+These include the OpenSearch and OpenSearch-Dashboards images as well as other project images such as `opensearch-benchmark`, `data-prepper`, `opensearch-operator` and `remote-vector-index-builder`. The staging repositories also host the [ci-runner](https://gallery.ecr.aws/opensearchstaging/ci-runner) images used to build and test the distributions (see [Building from Source](#building-from-source)).
+
+The nightly build images for OpenSearch and OpenSearch-Dashboards are tagged with the version (e.g. `3.11.0`). Release candidate images are also tagged with the distribution build number (e.g. `3.11.0.12345`) so that later nightly builds do not override them. See [OpenSearch](https://hub.docker.com/r/opensearchstaging/opensearch/tags) and [OpenSearch-Dashboards](https://hub.docker.com/r/opensearchstaging/opensearch-dashboards/tags) staging images.

@@ -7,8 +7,8 @@
  * compatible open source license.
  */
 
-// @job-name: benchmark-test-endpoint
-// @description: Runs benchmark tests against an existing OpenSearch cluster endpoint.
+// @job-name: benchmark-test-disaster-recovery
+// @description: Runs benchmark tests against an existing OpenSearch cluster endpoint for disaster recovery feature.
 
 lib = library(identifier: 'jenkins@13.10.0', retriever: modernSCM([
 
