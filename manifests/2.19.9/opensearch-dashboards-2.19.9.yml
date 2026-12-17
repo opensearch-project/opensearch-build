@@ -18,55 +18,55 @@ ci:
 components:
   - name: OpenSearch-Dashboards
     repository: https://github.com/opensearch-project/OpenSearch-Dashboards.git
-    ref: af0d8330fe5b2d2daa860ebb6f12624a1bb87a0c
+    ref: tags/2.19.9
   - name: functionalTestDashboards
     repository: https://github.com/opensearch-project/opensearch-dashboards-functional-test.git
-    ref: '2.19'
+    ref: tags/2.19.9
   - name: observabilityDashboards
     repository: https://github.com/opensearch-project/dashboards-observability.git
-    ref: 9850cf839fcc512049d127de46f66c83b44d1674
+    ref: tags/2.19.9.0
   - name: reportsDashboards
     repository: https://github.com/opensearch-project/dashboards-reporting.git
-    ref: f724c84de8e22c9af2f715035cc97913a999d012
+    ref: tags/2.19.9.0
   - name: ganttChartDashboards
     repository: https://github.com/opensearch-project/dashboards-visualizations.git
-    ref: a6a63dfdcb5b218d96e1f92bbc17494dcc80155c
+    ref: tags/2.19.9.0
   - name: queryWorkbenchDashboards
     repository: https://github.com/opensearch-project/dashboards-query-workbench.git
-    ref: 950df6cd2e150b6208dcdbc78684e736ddf87076
+    ref: tags/2.19.9.0
   - name: customImportMapDashboards
     repository: https://github.com/opensearch-project/dashboards-maps.git
-    ref: 9c838b02b43d83beb7d078a5d178ade411edb042
+    ref: tags/2.19.9.0
   - name: anomalyDetectionDashboards
     repository: https://github.com/opensearch-project/anomaly-detection-dashboards-plugin.git
-    ref: c625b109268a601538b1bc04df747cbaa46ab1e8
+    ref: tags/2.19.9.0
   - name: mlCommonsDashboards
     repository: https://github.com/opensearch-project/ml-commons-dashboards.git
-    ref: 03e3e89e5848603bcb23c9ab1120d2153386878c
+    ref: tags/2.19.9.0
   - name: indexManagementDashboards
     repository: https://github.com/opensearch-project/index-management-dashboards-plugin.git
-    ref: 4eeca36602b864c4701fd4a1e4c44ec2e7ff85f0
+    ref: tags/2.19.9.0
   - name: notificationsDashboards
     repository: https://github.com/opensearch-project/dashboards-notifications.git
-    ref: 509d09163c8fde1db216b457f0a689022f162231
+    ref: tags/2.19.9.0
   - name: alertingDashboards
     repository: https://github.com/opensearch-project/alerting-dashboards-plugin.git
-    ref: d4827ea94ccc95d61c30def09c9ea2838f567648
+    ref: tags/2.19.9.0
   - name: securityAnalyticsDashboards
     repository: https://github.com/opensearch-project/security-analytics-dashboards-plugin.git
-    ref: d2063f5f79069f04cfa1f17c221bfcd8b7ec2292
+    ref: tags/2.19.9.0
   - name: securityDashboards
     repository: https://github.com/opensearch-project/security-dashboards-plugin.git
-    ref: e66a801e0347752b4e7fe1863727e3c91d85edc5
+    ref: tags/2.19.9.0
   - name: searchRelevanceDashboards
     repository: https://github.com/opensearch-project/dashboards-search-relevance.git
-    ref: 79fee48e9135f97330b8de6b942d85d1297008ea
+    ref: tags/2.19.9.0
   - name: assistantDashboards
     repository: https://github.com/opensearch-project/dashboards-assistant.git
-    ref: 84cec0e893dcf525b3f8624a21c2320f34f0df65
+    ref: tags/2.19.9.0
   - name: flowFrameworkDashboards
     repository: https://github.com/opensearch-project/dashboards-flow-framework.git
-    ref: 6f072ba871f273e8c4218a2350c91361bc39677c
+    ref: tags/2.19.9.0
   - name: queryInsightsDashboards
     repository: https://github.com/opensearch-project/query-insights-dashboards.git
-    ref: 73de7ae338dc9481a0564578690983a06f71055a
+    ref: tags/2.19.9.0
