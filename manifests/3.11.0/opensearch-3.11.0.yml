@@ -7,13 +7,13 @@ ci:
   image:
     linux:
       tar:
-        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1
+        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1.15
         args: -e JAVA_HOME=/opt/java/openjdk-25
       deb:
-        name: opensearchstaging/ci-runner:ci-runner-ubuntu2404-opensearch-build-v1
+        name: opensearchstaging/ci-runner:ci-runner-ubuntu2404-opensearch-build-v1.8
         args: -e JAVA_HOME=/opt/java/openjdk-25
       rpm:
-        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1
+        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1.15
         args: -e JAVA_HOME=/opt/java/openjdk-25
     windows:
       zip:
