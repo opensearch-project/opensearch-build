@@ -11,7 +11,7 @@ ci:
       deb:
         name: opensearchstaging/ci-runner:ci-runner-ubuntu2404-opensearch-build-v1.8
       rpm:
-        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1
+        name: opensearchstaging/ci-runner:ci-runner-almalinux8-opensearch-build-v1.15
     windows:
       zip:
         name: opensearchstaging/ci-runner:ci-runner-windows2019-opensearch-build-v1
