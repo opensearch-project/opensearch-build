@@ -38,13 +38,13 @@ pipeline {
     parameters {
         string(
             name: 'GIT_REPO_URL',
-            description: 'OpenSearch core repository url on git, can be either the official upstream url or your fork url.',
+            description: '<Optional> OpenSearch core repository URL (upstream or fork). Defaults to https://github.com/opensearch-project/OpenSearch.git.',
             defaultValue: 'https://github.com/opensearch-project/OpenSearch.git',
             trim: true
         )
         string(
             name: 'GIT_REFERENCE',
-            description: 'Git branch, tag, commitid for reference to checkout commit of OpenSearch core before running the gradle check.',
+            description: '<Optional> Git branch, tag, or commit ID to check out before running the Gradle check. Defaults to main.',
             defaultValue: 'main',
             trim: true
         )

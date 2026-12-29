@@ -18,10 +18,10 @@ pipeline {
     }
     agent none
     parameters {
-        string(name: 'VERSION', description: 'The version of Data Prepper', trim: true)
-        string(name: 'DATA_PREPPER_BUILD_NUMBER', description: 'The build number of the Data Prepper build from GitHub to release.', trim: true)
-        booleanParam(name: 'RELEASE_MAJOR_TAG', description: 'Whether to create major tag of docker image or not', defaultValue: false)
-        booleanParam(name: 'RELEASE_LATEST_TAG', description: 'Whether to create latest tag of docker image or not', defaultValue: false)
+        string(name: 'VERSION', description: '<Required> The version of Data Prepper', trim: true)
+        string(name: 'DATA_PREPPER_BUILD_NUMBER', description: '<Required> The build number of the Data Prepper build from GitHub to release.', trim: true)
+        booleanParam(name: 'RELEASE_MAJOR_TAG', description: '<Optional> Whether to create major tag of docker image or not. Defaults to false.', defaultValue: false)
+        booleanParam(name: 'RELEASE_LATEST_TAG', description: '<Optional> Whether to create latest tag of docker image or not. Defaults to false.', defaultValue: false)
     }
     environment {
         DATA_PREPPER_ARTIFACT_STAGING_SITE = credentials('jenkins-data-prepper-artifact-staging-site')
