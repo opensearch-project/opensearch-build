@@ -81,8 +81,10 @@ function runOpensearch {
     # e.g. Setting the env var cluster.name=testcluster
     # will cause OpenSearch to be invoked with -Ecluster.name=testcluster
     opensearch_opts=()
-    while IFS='=' read -r envvar_key envvar_value
+    while IFS= read -r -d '' envvar_entry
     do
+        envvar_key="${envvar_entry%%=*}"
+        envvar_value="${envvar_entry#*=}"
         # OpenSearch settings need to have at least two dot separated lowercase
         # words, e.g. `cluster.name`, except for `processors` which we handle
         # specially
@@ -92,7 +94,7 @@ function runOpensearch {
             opensearch_opts+=("${opensearch_opt}")
             fi
         fi
-    done < <(env)
+    done < <(env -0)
 
     setupSecurityPlugin
     setupPerformanceAnalyzerPlugin
