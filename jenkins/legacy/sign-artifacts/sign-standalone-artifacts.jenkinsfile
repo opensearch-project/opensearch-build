@@ -29,22 +29,22 @@ pipeline {
         string(
                 name: 'URLs',
                 trim: true,
-                description: 'comma separated list of urls of artifacts to be signed'
+                description: '<Required> Comma separated list of urls of artifacts to be signed'
         )
         string(
                 name: 'S3_FILE_UPLOAD_PATH',
                 trim: true,
-                description: 'Path to upload to artifacts and signatures on s3. Eg: dummy_project/1.0'
+                description: '<Required> Path to upload to artifacts and signatures on s3. Eg: dummy_project/1.0'
         )
         choice(
                 choices: ['linux', 'windows'],
                 name: 'DISTRIBUTION_PLATFORM',
-                description: 'What platform is this distribution build for?'
+                description: '<Optional> What platform is this distribution build for? Defaults to linux.'
         )
         choice(
                 choices: ['.sig', '.rpm'],
                 name: 'SIGNATURE_TYPE',
-                description: 'What is signature file type? Required only for linux signing.'
+                description: '<Optional> Signature file type for linux signing. Defaults to .sig.'
         )
     }
     stages {

@@ -27,25 +27,25 @@ pipeline {
     parameters {
         string(
             name: 'BUNDLE_MANIFEST_URL',
-            description: 'The distribution manifest URL, e.g. https://ci.opensearch.org/ci/dbc/distribution-build-opensearch/2.3.0/6039/linux/x64/tar/dist/opensearch/manifest.yml',
+            description: '<Required> The distribution manifest URL, e.g. https://ci.opensearch.org/ci/dbc/distribution-build-opensearch/2.3.0/6039/linux/x64/tar/dist/opensearch/manifest.yml',
             trim: true
         )
         string(
             defaultValue: 'nyc_taxis',
             name: 'TEST_WORKLOAD',
-            description: 'The workload name from OpenSearch Benchmark Workloads for Mensor (internal client).',
+            description: '<Optional> The workload name from OpenSearch Benchmark Workloads for Mensor (internal client). Defaults to nyc_taxis.',
             trim: true
         )
         string(
             defaultValue: '1',
             name: 'TEST_ITERATIONS',
-            description: 'Number of times to run a workload for Mensor (internal client).',
+            description: '<Optional> Number of times to run a workload for Mensor (internal client). Defaults to 1.',
             trim: true
         )
         string(
             defaultValue: '0',
             name: 'WARMUP_ITERATIONS',
-            description: 'Number of times to run a workload before collecting data for Mensor (internal client).',
+            description: '<Optional> Number of times to run a workload before collecting data for Mensor (internal client). Defaults to 0.',
             trim: true
         )
     }
